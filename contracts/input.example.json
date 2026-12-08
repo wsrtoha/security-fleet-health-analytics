@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "as_of": 7200,
+  "assets": [
+    {"id": "A002", "group": "G01", "kind": "camera", "firmware_expected": 3, "lifecycle_end": null},
+    {"id": "A001", "group": "G01", "kind": "recorder", "firmware_expected": 9, "lifecycle_end": 610000}
+  ],
+  "samples": [
+    {"asset_id": "A002", "t": 7000, "online": true, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": 600, "recording_observed_s": 600, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 45, "certificate_remaining_s": 500000, "firmware": 3},
+    {"asset_id": "A001", "t": 7100, "online": true, "storage_used_mib": 330000, "storage_total_mib": 400000, "media_error_count": 2, "recording_expected_s": 600, "recording_observed_s": 540, "retention_target_s": 52000, "retention_observed_s": 50000, "clock_offset_s": 1, "certificate_remaining_s": 900000, "firmware": 9},
+    {"asset_id": "A001", "t": 6500, "online": true, "storage_used_mib": 300000, "storage_total_mib": 400000, "media_error_count": 2, "recording_expected_s": 600, "recording_observed_s": 600, "retention_target_s": 52000, "retention_observed_s": 50000, "clock_offset_s": 1, "certificate_remaining_s": 900000, "firmware": 9},
+    {"asset_id": "A002", "t": 7000, "online": true, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": 600, "recording_observed_s": 600, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 45, "certificate_remaining_s": 500000, "firmware": 3}
+  ]
+}

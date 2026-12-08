@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "as_of": 300000,
+  "assets": [
+    {"id": "A201", "group": "G20", "kind": "recorder", "firmware_expected": 12, "lifecycle_end": 5300000},
+    {"id": "A202", "group": "G20", "kind": "camera", "firmware_expected": 8, "lifecycle_end": 5300000},
+    {"id": "A203", "group": "G20", "kind": "camera", "firmware_expected": 8, "lifecycle_end": 5300000},
+    {"id": "A204", "group": "G21", "kind": "server", "firmware_expected": null, "lifecycle_end": null},
+    {"id": "A205", "group": "G20", "kind": "recorder", "firmware_expected": 12, "lifecycle_end": 5300000},
+    {"id": "A206", "group": "G20", "kind": "recorder", "firmware_expected": 12, "lifecycle_end": 5300000},
+    {"id": "A207", "group": "G21", "kind": "controller", "firmware_expected": 4, "lifecycle_end": 5300000}
+  ],
+  "samples": [
+    {"asset_id": "A202", "t": 299000, "online": true, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 8},
+    {"asset_id": "A202", "t": 299699, "online": true, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 8},
+    {"asset_id": "A203", "t": 299700, "online": true, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": null, "recording_observed_s": null, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": null, "certificate_remaining_s": null, "firmware": null},
+    {"asset_id": "A204", "t": 299900, "online": true, "storage_used_mib": 412000, "storage_total_mib": 1000000, "media_error_count": 7, "recording_expected_s": null, "recording_observed_s": null, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 7},
+    {"asset_id": "A205", "t": 299000, "online": false, "storage_used_mib": 412000, "storage_total_mib": 1000000, "media_error_count": 7, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": 777000, "retention_observed_s": 777000, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 12},
+    {"asset_id": "A205", "t": 299800, "online": true, "storage_used_mib": 412000, "storage_total_mib": 1000000, "media_error_count": 7, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": 777000, "retention_observed_s": 777000, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 12},
+    {"asset_id": "A206", "t": 299741, "online": true, "storage_used_mib": 412000, "storage_total_mib": 1000000, "media_error_count": 7, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": 777000, "retention_observed_s": 777000, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 12},
+    {"asset_id": "A206", "t": 299800, "online": true, "storage_used_mib": 412000, "storage_total_mib": 1000000, "media_error_count": 7, "recording_expected_s": 900, "recording_observed_s": 900, "retention_target_s": 777000, "retention_observed_s": 777000, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 12},
+    {"asset_id": "A207", "t": 299900, "online": null, "storage_used_mib": null, "storage_total_mib": null, "media_error_count": null, "recording_expected_s": null, "recording_observed_s": null, "retention_target_s": null, "retention_observed_s": null, "clock_offset_s": 3, "certificate_remaining_s": 4000000, "firmware": 4}
+  ]
+}

@@ -1,0 +1,11 @@
+flowchart TD
+  IN[/"telemetry JSON on stdin<br/>(untrusted, max 1 MiB)"/] --> P[bounded parser<br/>bytes, encoding, depth, duplicate keys]
+  P -- violation --> INV[INVALID_INPUT<br/>constant code + structural path]
+  P --> V[contract validation<br/>closed keys, ranges, tokens, applicability]
+  V -- violation --> INV
+  V --> D[duplicate collapse and canonical sort<br/>semantic input digest]
+  D --> R[rules H01-H12 per asset<br/>exact integer comparisons]
+  R --> C[cohorts, scores, coverage<br/>incidents per group and family]
+  C --> B{output bound}
+  B -- exceeded --> OL[OUTPUT_LIMIT]
+  B -- within --> OUT[/"report JSON on stdout<br/>status OK"/]
