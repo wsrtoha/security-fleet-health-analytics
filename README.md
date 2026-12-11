@@ -1,10 +1,31 @@
 # Security Fleet Health Analytics (fictional telemetry)
 
+[![ci](https://github.com/wsrtoha/security-fleet-health-analytics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wsrtoha/security-fleet-health-analytics/actions/workflows/ci.yml?query=branch%3Amain)
+
 A small offline analyzer that answers one question about a fleet of security devices: **what does the declared telemetry say, and what does it not say?** It reads one JSON snapshot of fictional cameras, recorders, controllers, servers and readers. It checks freshness, availability, storage, recording, retention, clock, certificate lifetime, firmware and lifecycle values against fixed demonstration thresholds. Then it reports per-asset results, a coverage figure next to every score, firmware cohorts and incidents grouped by device group and rule family.
 
 It runs on the Python 3.11+ standard library. No network, no device discovery, no polling, no credentials, no AI inference, no files written and no remediation.
 
 > **Scope and maturity.** This is a reference implementation tested on invented telemetry. It is not a monitoring product, a failure predictor, a vulnerability or compliance assessment, or evidence about any real deployment. Every identifier, value and threshold was invented for this repository. A report is a review aid for a person. It never calls a device healthy when data is missing, and it never recommends an action.
+
+## Example in action
+
+The demonstrations analyze three fictional telemetry snapshots and a set of malformed requests. They run offline:
+
+```
+python3 demo/run_demos.py demo-results
+```
+
+Excerpt (rows D-02, D-08, D-14, L-1) from the committed [`demo/results/summary.md`](demo/results/summary.md):
+
+| Check | Result | Title |
+|---|---|---|
+| D-02 | PASS | Mixed fixture: the 22 seeded findings match the literal oracle by rule and severity |
+| D-08 | PASS | A conflicting duplicate rejects the whole request |
+| D-14 | PASS | With the output bound lowered to 4096 bytes, the full report is withheld (exit 3) |
+| L-1 | LIMITATION | The score covers evaluated rules only: the sparse fleet scores 100 with 27 of 62 applicable rules evaluated, so coverage must be read next to it |
+
+Full run: 22 checks, 16 PASS, 6 documented LIMITATION, 0 FINDING, 0 FAIL.
 
 ## Architecture
 
