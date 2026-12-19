@@ -6,9 +6,9 @@ Checks (each proven by --self-test):
   P-1 cloud-drive or document URLs, and drive-style object ids (33+ url-safe chars starting with 1)
   P-2 e-mail addresses
   P-3 chat-bot tokens and group chat ids
-  P-4 internal coordination identifiers: message ids of the author's private coordination folders and internal
-      reviewer or chat references. The patterns are assembled at run time from fragments, so the identifiers
-      themselves never appear in this repository.
+  P-4 structured internal identifiers: dated, prefixed message or ticket ids of the general shape
+      PREFIX-YYYYMMDD-NNNN, for any prefix. The rule matches that shape alone. Project names, systems and
+      internal references belong in the private denylist file described below.
   P-5 denylisted personal, employer and private-project terms, loaded only from the private file named by
       the PRIVACY_DENYLIST environment variable (never committed; compared by sha256). Exempt from P-5 are only
       the exact, owner-approved public attribution lines listed in APPROVED_LINES, each pinned to one file by
@@ -38,8 +38,8 @@ PATTERNS = [
     ("P-1", re.compile(r"https?://(drive|docs)\.google\.com/\S+|(?<![A-Za-z0-9_-])1[A-Za-z0-9_-]{32,43}(?![A-Za-z0-9_-])")),
     ("P-2", re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")),
     ("P-3", re.compile(r"\b\d{8,10}:[A-Za-z0-9_-]{35}\b|(?<!\d)-100\d{10}(?!\d)")),
-    ("P-4", re.compile("|".join([r"\bMB" + r"R?-20\d{6}", r"\bG" + r"H-P" + r"12\b", r"\bC" + r"PB-[A-Z]",
-                                 r"(?<![\d.])1" + r"2\.(?:0" + r"3|1" + r"5)(?![\d.])"]))),
+    ("P-4", re.compile(r"(?<![A-Za-z0-9])[A-Z][A-Z0-9]{1,11}-20\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])"
+                       r"(?:-[A-Za-z0-9]{1,12})*(?![A-Za-z0-9])")),
     ("P-6", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?i:\b(api[_-]?key|secret|password|token)\b\s*[:=]\s*['\"][^'\"]{8,}['\"])")),
     ("P-7", re.compile(r"/home/(?!runner\b)[a-z][a-z0-9_-]*/|/Users/[A-Za-z][^/\s]*/|[A-Za-z]:\\\\?Users\\\\?[A-Za-z]")),
 ]
@@ -102,7 +102,7 @@ def self_test() -> bool:
         "P-1": "see https://drive.google.com/file/d/x/view and id 1AbCdEfGhIjKlMnOpQrStUvWxYz012345",
         "P-2": "mail someone@example.org",
         "P-3": "bot 123456789:" + "A" * 35,
-        "P-4": "reply to " + "M" + "B-20261110-0001 and " + "1" + "2." + "15",
+        "P-4": "reply to EXAMPLE-20240102-0007",
         "P-6": 'api_key = "abcdefghijklmnop"',
         "P-7": "file at /home/someone/project/x",
     }
